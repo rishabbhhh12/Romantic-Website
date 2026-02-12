@@ -1,126 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Heer ❤️</title>
 
 <style>
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Segoe UI', sans-serif;
-        background: linear-gradient(135deg, #ff758c, #ff7eb3);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        text-align: center;
-        overflow: hidden;
-    }
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6f91, #ff9671);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
 
-    .container {
-        background: white;
-        padding: 40px;
-        border-radius: 25px;
-        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-        max-width: 450px;
-        animation: fadeIn 1.5s ease-in-out;
-    }
+.box {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 10;
+}
 
-    h1 {
-        color: #ff2e63;
-        font-size: 28px;
-    }
+h1 {
+    color: #ff2e63;
+}
 
-    p {
-        color: #444;
-        font-size: 16px;
-        margin: 15px 0;
-    }
+p {
+    color: #444;
+    margin-bottom: 20px;
+}
 
-    button {
-        padding: 12px 25px;
-        margin: 10px;
-        border: none;
-        border-radius: 30px;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
 
-    #yesBtn {
-        background: #ff2e63;
-        color: white;
-    }
+#yesBtn {
+    background: #ff2e63;
+    color: white;
+}
 
-    #yesBtn:hover {
-        background: #e61e50;
-    }
+#noBtn {
+    background: #ccc;
+    position: absolute;
+}
 
-    #noBtn {
-        background: #ccc;
-        position: absolute;
-    }
+#ringLoader {
+    display: none;
+    margin-top: 20px;
+}
 
-    .hidden {
-        display: none;
-    }
+.ring {
+    font-size: 40px;
+    animation: spin 1s linear infinite;
+}
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: scale(0.8); }
-        to { opacity: 1; transform: scale(1); }
-    }
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+#finalMessage {
+    display: none;
+    font-size: 22px;
+    color: #ff2e63;
+    margin-top: 20px;
+}
+
+/* Falling Hearts */
+.heart {
+    position: absolute;
+    color: #ff2e63;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(110vh); }
+}
 </style>
 </head>
 
 <body>
 
-<div class="container" id="mainBox">
-    <h1>Hey Heer ❤️</h1>
-    <p>
-        To the most beautiful woman in the world…  
-        You are not just a part of my life,  
-        You ARE my life.  
+<div class="box">
+    <h1>Heer ❤️</h1>
+    <p>Will you be mine forever?</p>
 
-        Every smile of yours makes my heart skip a beat.  
-        Every moment with you feels like magic. ✨  
-
-        Heer, will you always stay mine? 💍
-    </p>
-
-    <button id="yesBtn">Yes Forever ❤️</button>
+    <button id="yesBtn">Yes ❤️</button>
     <button id="noBtn">No 🙈</button>
-</div>
 
-<div class="container hidden" id="loveMessage">
-    <h1>I Love You Heer 😍</h1>
-    <p>
-        I promise to protect your smile,  
-        hold your hand in every storm,  
-        and love you more every single day.  
+    <div id="ringLoader">
+        <div class="ring">💍</div>
+        <p>Putting ring...</p>
+    </div>
 
-        You are my forever. ❤️
-    </p>
+    <div id="finalMessage">
+        Ready reh aa rha hu tujhe bhaga ke le jaane 😎🔥❤️
+    </div>
 </div>
 
 <script>
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
-    const mainBox = document.getElementById("mainBox");
-    const loveMessage = document.getElementById("loveMessage");
+// ===== Falling Hearts =====
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
 
-    noBtn.addEventListener("mouseover", function() {
-        const x = Math.random() * window.innerWidth - 100;
-        const y = Math.random() * window.innerHeight - 50;
-        noBtn.style.left = ${x}px;
-        noBtn.style.top = ${y}px;
-    });
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
 
-    yesBtn.addEventListener("click", function() {
-        mainBox.classList.add("hidden");
-        loveMessage.classList.remove("hidden");
-    });
+setInterval(createHeart, 300);
+
+// ===== Button Logic =====
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const ringLoader = document.getElementById("ringLoader");
+const finalMessage = document.getElementById("finalMessage");
+
+// Move NO button
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES button click
+yesBtn.addEventListener("click", function() {
+
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    // Play simple romantic tone using Web Audio
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioCtx.createOscillator();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+    oscillator.connect(audioCtx.destination);
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 1);
+
+    ringLoader.style.display = "block";
+
+    setTimeout(() => {
+        ringLoader.style.display = "none";
+        finalMessage.style.display = "block";
+    }, 3000);
+});
 </script>
 
 </body>
