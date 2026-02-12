@@ -12,19 +12,21 @@ body {
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg, #ff6f91, #ff9671);
     height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
     overflow: hidden;
+    position: relative;
 }
 
+/* Center box */
 .box {
     background: white;
     padding: 40px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    position: relative;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 10;
 }
 
@@ -44,7 +46,6 @@ button {
     font-size: 16px;
     cursor: pointer;
     margin: 10px;
-    transition: 0.3s;
 }
 
 #yesBtn {
@@ -55,8 +56,11 @@ button {
 #noBtn {
     background: #ccc;
     position: absolute;
+    top: 60%;
+    left: 55%;
 }
 
+/* Ring Animation */
 #ringLoader {
     display: none;
     margin-top: 20px;
@@ -79,7 +83,7 @@ button {
     margin-top: 20px;
 }
 
-/* Falling Hearts */
+/* Falling hearts */
 .heart {
     position: absolute;
     color: #ff2e63;
@@ -101,7 +105,6 @@ button {
     <p>Will you be mine forever?</p>
 
     <button id="yesBtn">Yes ❤️</button>
-    <button id="noBtn">No 🙈</button>
 
     <div id="ringLoader">
         <div class="ring">💍</div>
@@ -113,7 +116,10 @@ button {
     </div>
 </div>
 
+<button id="noBtn">No 🙈</button>
+
 <script>
+
 // ===== Falling Hearts =====
 function createHeart() {
     const heart = document.createElement("div");
@@ -127,7 +133,6 @@ function createHeart() {
         heart.remove();
     }, 5000);
 }
-
 setInterval(createHeart, 300);
 
 // ===== Button Logic =====
@@ -136,12 +141,16 @@ const yesBtn = document.getElementById("yesBtn");
 const ringLoader = document.getElementById("ringLoader");
 const finalMessage = document.getElementById("finalMessage");
 
-// Move NO button
-noBtn.addEventListener("mouseover", function() {
-    const x = Math.random() * (window.innerWidth - 100);
-    const y = Math.random() * (window.innerHeight - 50);
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+// When NO is clicked → move to new random position
+noBtn.addEventListener("click", function() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
 });
 
 // YES button click
@@ -150,15 +159,6 @@ yesBtn.addEventListener("click", function() {
     yesBtn.style.display = "none";
     noBtn.style.display = "none";
 
-    // Play simple romantic tone using Web Audio
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = audioCtx.createOscillator();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
-    oscillator.connect(audioCtx.destination);
-    oscillator.start();
-    oscillator.stop(audioCtx.currentTime + 1);
-
     ringLoader.style.display = "block";
 
     setTimeout(() => {
@@ -166,7 +166,9 @@ yesBtn.addEventListener("click", function() {
         finalMessage.style.display = "block";
     }, 3000);
 });
+
 </script>
 
 </body>
 </html>
+
